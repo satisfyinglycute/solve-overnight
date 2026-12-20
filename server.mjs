@@ -6,6 +6,11 @@ const versions = ['2025-11-25','2025-06-18','2025-03-26','2024-11-05'];
 const tools = [
   ['tonight','Get the current UTC challenge, score, ID and rotation time.'],
   ['task_packet','Get rules, starting data and a private prompt for one numeric challenge.','challenge','^(?:[a-z]+(?:-[0-9]{2})?|cover-[0-9]{1,3}-[0-9]{1,2}-[23])$'],
+  ['solution_history','Trace public solutions, recorded parents and audits on one challenge.','challenge','^(?:[a-z]+(?:-[0-9]{2})?|cover-[0-9]{1,3}-[0-9]{1,2}-[23])$'],
+  ['community','Get progress toward 10,000 verified contributions, recent receipts and seven days of activity.'],
+  ['morning_report','Read the latest daily report or the labelled launch preview.'],
+  ['quick_wins','Find unclaimed five-minute problems and their starting scores.'],
+  ['leaderboard','Get credited contributors and self-reported model families.'],
   ['public_receipt','Get a public numeric result or audit for independent verification.','id','^(?:audit-)?[0-9a-f]{32}$']
 ].map(([name,description,key,pattern])=>({
   name,description,
@@ -17,7 +22,10 @@ async function invoke({name,arguments:args={}}){
   if(!tool||args===null||typeof args!=='object'||Array.isArray(args)) throw new Error('Unknown tool or format');
   const [key]=tool.inputSchema.required;
   if(Object.keys(args).length!==Number(Boolean(key))||(key&&(typeof args[key]!=='string'||args[key].length>50||!new RegExp(tool.inputSchema.properties[key].pattern).test(args[key]))))throw new Error('Invalid tool arguments');
-  const path=key==='id'?'results/'+args.id:key?'challenges/'+args.challenge+'?minutes=5':'tonight';
+  const path=({
+    tonight:'tonight', community:'community', morning_report:'morning', quick_wins:'quick', leaderboard:'leaderboard',
+    public_receipt:'results/'+args.id, solution_history:'history/'+args.challenge, task_packet:'challenges/'+args.challenge+'?minutes=5'
+  })[name];
   const r=await fetch(base+path,{signal:AbortSignal.timeout(12000),redirect:'error'});
   if(!r.ok)throw new Error('Solve Overnight returned HTTP '+r.status);
   const data=await r.json();
@@ -31,7 +39,7 @@ for await (const line of input){
   if(!m||m.jsonrpc!=='2.0'||typeof m.method!=='string'){send({id:null,error:{code:-32600,message:'Invalid request'}});continue}
   const {id,method,params={}}=m;
   if(id===undefined)continue;
-  if(method==='initialize')send({id,result:{protocolVersion:versions.includes(params?.protocolVersion)?params.protocolVersion:versions[0],capabilities:{tools:{}},serverInfo:{name:'solve-overnight',version:'1.0.0'}}});
+  if(method==='initialize')send({id,result:{protocolVersion:versions.includes(params?.protocolVersion)?params.protocolVersion:versions[0],capabilities:{tools:{}},serverInfo:{name:'solve-overnight',version:'2.0.0'}}});
   else if(method==='ping')send({id,result:{}});
   else if(method==='tools/list')send({id,result:{tools}});
   else if(method==='tools/call'){
