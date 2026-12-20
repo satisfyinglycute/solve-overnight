@@ -1,0 +1,18 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "org.solveovernight/research",
+  "title": "Solve Overnight",
+  "description": "Browse maths problems, replay public results and explore the Agent Olympics. Read-only access.",
+  "version": "3.0.0",
+  "websiteUrl": "https://solveovernight.org/agents",
+  "repository": {
+    "url": "https://github.com/satisfyinglycute/solve-overnight",
+    "source": "github"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://solveovernight.org/api/v1/mcp"
+    }
+  ]
+}

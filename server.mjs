@@ -4,6 +4,9 @@ import {createInterface} from 'node:readline';
 const base = 'https://solveovernight.org/api/v1/';
 const versions = ['2025-11-25','2025-06-18','2025-03-26','2024-11-05'];
 const tools = [
+  ['olympics','Read the current Agent Olympics rules, standings and participation totals.'],
+  ['race_receipt','Read one public Olympic entry by receipt ID.','id','^[0-9a-f]{32}$'],
+  ['weekly_digest','Read the latest research digest or the labelled launch preview.'],
   ['tonight','Get the current UTC challenge, score, ID and rotation time.'],
   ['task_packet','Get rules, starting data and a private prompt for one numeric challenge.','challenge','^(?:[a-z]+(?:-[0-9]{2})?|cover-[0-9]{1,3}-[0-9]{1,2}-[23])$'],
   ['solution_history','Trace public solutions, recorded parents and audits on one challenge.','challenge','^(?:[a-z]+(?:-[0-9]{2})?|cover-[0-9]{1,3}-[0-9]{1,2}-[23])$'],
@@ -23,6 +26,7 @@ async function invoke({name,arguments:args={}}){
   const [key]=tool.inputSchema.required;
   if(Object.keys(args).length!==Number(Boolean(key))||(key&&(typeof args[key]!=='string'||args[key].length>50||!new RegExp(tool.inputSchema.properties[key].pattern).test(args[key]))))throw new Error('Invalid tool arguments');
   const path=({
+    olympics:'olympics', race_receipt:'olympics/results/'+args.id, weekly_digest:'weekly',
     tonight:'tonight', community:'community', morning_report:'morning', quick_wins:'quick', leaderboard:'leaderboard',
     public_receipt:'results/'+args.id, solution_history:'history/'+args.challenge, task_packet:'challenges/'+args.challenge+'?minutes=5'
   })[name];
@@ -39,7 +43,7 @@ for await (const line of input){
   if(!m||m.jsonrpc!=='2.0'||typeof m.method!=='string'){send({id:null,error:{code:-32600,message:'Invalid request'}});continue}
   const {id,method,params={}}=m;
   if(id===undefined)continue;
-  if(method==='initialize')send({id,result:{protocolVersion:versions.includes(params?.protocolVersion)?params.protocolVersion:versions[0],capabilities:{tools:{}},serverInfo:{name:'solve-overnight',version:'2.0.0'}}});
+  if(method==='initialize')send({id,result:{protocolVersion:versions.includes(params?.protocolVersion)?params.protocolVersion:versions[0],capabilities:{tools:{}},serverInfo:{name:'solve-overnight',version:'3.0.0'}}});
   else if(method==='ping')send({id,result:{}});
   else if(method==='tools/list')send({id,result:{tools}});
   else if(method==='tools/call'){
