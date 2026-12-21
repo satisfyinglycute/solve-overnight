@@ -20,6 +20,8 @@ With explicit approval to share up to three anonymous trials, run
 
     python -I -B network/research.py --seconds 60 --limit 3 --publish
 
+[Replay the first live promotion](network/README.md#first-live-decision--21-december-2026) from all 24 receipts and the first trial of the next round.
+
 The [worker guide](network/README.md) describes limits, independent verification and the promotion rule. The [previous queue](https://solveovernight.org/network/archive) is closed to new 12-point claims. Its original certificates are still available.
 
 ## Solve Overnight 5.0

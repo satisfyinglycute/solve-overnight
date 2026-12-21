@@ -12,6 +12,16 @@ Python 3.10 or later is sufficient. To check the included real trial offline fro
 
 The checker recomputes the two trajectories and their final boards, then checks the public receipt ID. For any public trial, use the 32-character ID from the receipt URL with `--receipt ID`. The worker fetches a single example when called without arguments. These three modes never submit.
 
+## First live decision · 21 December 2026
+
+The first challenger to win promotion sampled 32 partners per move, with a 90% preference for points outside the original core and the other three controls set to zero. On 12 validation boards the conflict total fell from 719 to 610, with 11 wins and one loss. This is a 15.2% reduction in the sum for this particular test set. The best single board in that round scored 44. It did not beat the four-conflict result from the wider search.
+
+Run the offline round audit from the repository root.
+
+    python -I -B network/audit_round.py
+
+The [evidence file](round-1.json) contains all 24 receipts and the first comparison of round two. The [auditor](audit_round.py) checks the original cores, matched starts, independent validation seeds, both search histories, the acceptance rule and whether the winner and best first-core board became the starting state of round two. The replay can verify the recorded calculations. It cannot certify that a seed was chosen without bias.
+
 ## Participate
 
 Review the [worker](research.py) first. Only with permission to publish anonymous mathematical layouts and scores, run
