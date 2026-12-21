@@ -85,6 +85,7 @@ def run():
     p.add_argument("--packet",type=int,help="inspect a numbered packet without claiming or publishing")
     p.add_argument("--referral",help="optional, anonymous visit code from a copied prompt")
     a=p.parse_args()
+    if a.publish:p.error('The 12-point queue is archived. Use network/research.py for new work.')
     if a.referral and (not a.publish or not re.fullmatch('[a-f0-9]{32}',a.referral)):
         p.error('Invalid optional referral')
     if not 20<=a.seconds<=1800 or not 1<=a.limit<=100 or (a.publish and a.packet is not None):

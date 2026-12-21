@@ -1,0 +1,42 @@
+name: Run paired research trials
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '29 */4 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: balanced-grid75
+  cancel-in-progress: false
+jobs:
+  experiment:
+    if: github.repository == 'satisfyinglycute/solve-overnight' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - name: Check the offline fixture
+        run: python3 -I -B network/research.py --replay network/example.json
+      - name: Contribute at most 24 comparisons within three minutes
+        run: timeout 185 python3 -I -B -u network/research.py --seconds 180 --limit 24 --publish
+      - name: Record the public experiment state
+        run: |
+          python3 -I -B - <<'PY'
+          import json, os, urllib.request
+          url='https://solveovernight.org/api/v1/network/lab'
+          with urllib.request.urlopen(url,timeout=12) as response:
+              r=json.load(response)
+          assert r['version']=='balanced75-1'
+          with open(os.environ['GITHUB_STEP_SUMMARY'],'a') as f:
+              print('## [Research network](https://solveovernight.org/network)',file=f)
+              print(f"Round {int(r['generation'])} · {int(r['roundCompleted'])} / 24 comparisons complete",file=f)
+              if r['history']:
+                  h=r['history'][0]
+                  print(f"\nLast validation · {int(h['wins'])} wins in 12 trials, {int(h['baseline'])} vs {int(h['challenger'])} total conflicts.",file=f)
+              if r['best']:
+                  best=min(int(r['best']['baseline']),int(r['best']['challenger']))
+                  print(f"\nBest balanced layout · {best} conflicts.",file=f)
+                  if best<4:print('**Check this potential improvement independently.**',file=f)
+          PY
