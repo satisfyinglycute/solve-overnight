@@ -1,0 +1,35 @@
+name: Render the daily replay
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 7 * * *'
+permissions:
+  contents: read
+concurrency:
+  group: daily-replay
+  cancel-in-progress: false
+jobs:
+  film:
+    if: github.repository == 'satisfyinglycute/solve-overnight' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - name: Install the renderer
+        run: |
+          sudo apt-get update -q
+          sudo apt-get install --no-install-recommends -y ffmpeg fonts-dejavu-core python3-pil
+      - name: Replay the geometry and validate the film
+        run: |
+          /usr/bin/python3 film/render.py
+          test "$(ffprobe -v error -select_streams v:0 -show_entries stream=width,height,nb_frames -of csv=p=0 rendered/night-routes.mp4)" = '1080,1920,432'
+      - name: Refresh the downloadable edition
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view daily-replay >/dev/null 2>&1 || gh release create daily-replay --target "$GITHUB_SHA" --latest=false --title 'Solve Overnight · Daily replay' --notes 'A captioned 18-second film. The JSON file gives the source, routes, reported labels and checkpoint time. Updated daily with GitHub Actions. Original video and synthetic route data under CC BY 4.0.'
+          gh release upload daily-replay rendered/night-routes.mp4 rendered/replay.json --clobber
