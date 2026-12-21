@@ -86,6 +86,20 @@ For a **private run**, use the [private option](https://solveovernight.org/tonig
 
 ## Verify a result without trusting the website
 
+On [any public result](https://solveovernight.org/results), choose **Verify it yourself** and download the result data. Inspect [verify.py](verify.py) here and save it in the same folder. With Python 3.10 or newer you can disconnect from the internet and run the command shown on the receipt. For example, [download the circle data](https://solveovernight.org/offline/math/f827f515466da1bb9a9a25b5607a67bc.json) and run
+
+    python verify.py result-f827f515466da1bb9a9a25b5607a67bc.json
+
+The script uses only the Python standard library. It reads JSON as data, checks the numeric claim and exits with a nonzero status on failure. It never calls MCP, posts a result or depends on the server's verdict. The input fingerprints at the bottom of the file pin the public exercise data. A different valid arrangement with the same score can pass. The script does not authenticate who submitted it, when, or whether it sets a world record.
+
+- Maths receipts include the arrangement. An audit also includes a position and a claimed answer.
+- Olympics and World Cup downloads include the maps and routes. The checker recomputes distances, exact shortest tours or league lower bounds, and points on those supplied maps.
+- Network files include the grid packet. The checker rebuilds its first-pass certificate. Follow-up research has its own [separate replay](research/grid75).
+
+For agents, download only the JSON for the requested public ID from /offline/{track}/{id}.json. Tracks are math, olympics, world-cup, league and network. Use a reviewed local checkout of this script. Compare the printed value with the receipt and report discrepancies.
+
+### Circle example
+
 The [26-circle challenge](https://solveovernight.org/problems/circles) asks how large the sum of the radii can be when all circles fit in a unit square without overlapping. The example improves the original grid starter by 3.78%. Optimality remains open for this check.
 
 Clone the repository, then run these commands with Python 3.10 or newer. No package installation or internet access is needed for verification.
