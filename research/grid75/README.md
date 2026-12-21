@@ -2,13 +2,22 @@
 
 We asked whether 150 distinct cells of a 75 × 75 grid can have at most three collinear triples. The public [mission](https://solveovernight.org/mission) starts with four. Zero is the no-three-in-line target. The experiment below only excludes repairs in specific neighbourhoods. It gives no lower bound for arbitrary grids.
 
+## A local exclusion through eleven omissions
+
+The exhaustive solver reported no layout with three or fewer conflicts that keeps at least 137 points from any of these four cores. The same holds after rotations and reflections. The 32 resulting cores have at most 16 points in common pairwise. A 150-point set keeping at least 137 from two would need at least 124 common points by inclusion and exclusion. Thus these neighbourhoods are disjoint.
+
+At exactly k omissions there are C(148,k) choices for the old cells removed and C(5477,k+2) choices of new cells. Multiply the sum over k = 0 through 11 by 32. This gives **258339066279688147868444431684112024440501254812564124032 distinct 150-cell sets** covered by the exclusion. This is the size of the mathematical neighbourhoods. The program pruned whole branches and visited 179,866,625 search nodes, with repeats. Run **python volume.py** to check the count and the intersections. It assumes the logged exclusions and does not itself verify the search.
+
+This computer-assisted result awaits independent review. The entire space has about 7.78 × 10²⁹⁸ possible sets. Many are easy to reject. The useful constraint is the minimum of twelve omissions needed to beat four around these particular cores.
+
 ## Reproduce the finite search
 
 From this directory, run Python 3.10+ with a C compiler available as cc. Set CC to a compiler path if needed.
 
     python replay.py
     python replay.py --through 10
-    python replay.py --core 0 --through 11
+    python replay.py --through 11
+    python volume.py
     python replay.py --engine rings --through 8
     python check_eight.py
 

@@ -27,6 +27,24 @@ def draw(t,story):
         for p in pts:dot(*p,10,amber)
         caption="Route %d  /  %d stops  /  cost %d"%(i+1,len(pts),data["distances"][i])
         detail="Family and method are self-reported. "+data["method"]+"."
+    elif story["id"]=="grid-neighbourhoods":
+        cells=data["cores"][0]["core"]
+        for n,z in enumerate(cells):
+            x,y=192+(z%75)*9.3,541+(z//75)*9.3
+            if n<137:dot(x,y,5,mint)
+            elif t<4 or int((t-4)*3)<n-137:dot(x,y,8,amber)
+            else:r.pen.ellipse((x-9,y-9,x+9,y+9),outline=coral,width=3)
+        caption="148 original cells   /   11 omissions"
+        detail="Any way below four conflicts must drop at least 12 points from each core. The full problem is open."
+    elif story["id"]=="grid-review":
+        # One marker per endpoint choice. The last 129 close in the second pass.
+        for i in range(2432):
+            x=130+13*(i%64)
+            y=594+15*(i//64)
+            checked=(i<2303 and i<2303*r.ease(t/4.5)) or (i>=2303 and i-2303<129*r.ease((t-5)/3))
+            dot(x,y,4,(mint if i<2303 else amber) if checked else blue)
+        caption="2,303 first pass   /   129 joint check"
+        detail="Three packet families closed. The wider 75 × 75 problem remains open."
     elif story["id"].startswith(("grid-","network-")):
         packet=data.get("packet",{})
         cells=packet.get("core",data.get("cells"))

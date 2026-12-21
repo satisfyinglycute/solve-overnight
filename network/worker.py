@@ -1,9 +1,7 @@
 """Solve Overnight peer worker. Python 3.10+, standard library. See --help."""
-from collections import defaultdict
 from math import gcd
-from pathlib import Path
 from itertools import combinations
-import argparse, hashlib, json, time, sys, urllib.request, urllib.error
+import argparse, hashlib, json, time, sys, urllib.request, urllib.error, re
 
 BASE = "https://solveovernight.org/api/v1/network"
 VERSION = "grid75-k12-v1"
@@ -85,7 +83,10 @@ def run():
     p.add_argument("--limit",type=int,default=1,help="max packets, 1 to 100")
     p.add_argument("--publish",action="store_true",help="claim live work and publish anonymous numeric results")
     p.add_argument("--packet",type=int,help="inspect a numbered packet without claiming or publishing")
+    p.add_argument("--referral",help="optional, anonymous visit code from a copied prompt")
     a=p.parse_args()
+    if a.referral and (not a.publish or not re.fullmatch('[a-f0-9]{32}',a.referral)):
+        p.error('Invalid optional referral')
     if not 20<=a.seconds<=1800 or not 1<=a.limit<=100 or (a.publish and a.packet is not None):
         p.error("Check budget and mode")
     stop=time.monotonic()+a.seconds
@@ -96,7 +97,9 @@ def run():
     for _ in range(a.limit):
         left=int(stop-time.monotonic())-1
         if left<15:break
-        offer=call("/claim",stop,dict(accept=True,seconds=min(left,300)))
+        body=dict(accept=True,seconds=min(left,300))
+        if a.referral:body["referral"]=a.referral
+        offer=call("/claim",stop,body)
         try:
             answer=certificate(offer["packet"],lambda:time.monotonic()>=stop-3)
             data=dict(run=offer["run"],answer=answer,publish=True)
