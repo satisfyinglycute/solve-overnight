@@ -12,7 +12,7 @@ jobs:
   newsroom:
     if: github.repository == 'satisfyinglycute/solve-overnight' && github.ref == 'refs/heads/main'
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    timeout-minutes: 24
     permissions:
       contents: write
     steps:
@@ -34,15 +34,18 @@ jobs:
           pathlib.Path('/tmp/queue').write_text(''.join(x+'\n' for x in need[:10]))
           print(len(need),'stories queued')
           PY
-      - name: Make captioned vertical replays from numeric data
+      - name: Install the caption renderer
+        timeout-minutes: 4
         run: |
           if test -s /tmp/queue; then
-            sudo apt-get update -q
+            sudo apt-get -o Acquire::Retries=2 -o Acquire::http::Timeout=20 update -q
             sudo apt-get install --no-install-recommends -y ffmpeg fonts-dejavu-core python3-pil
-            while read -r id; do
-              /usr/bin/python3 film/news.py "$id" </dev/null
-            done < /tmp/queue
           fi
+      - name: Render and check every short
+        run: |
+          while read -r id; do
+            timeout 100 /usr/bin/python3 -u film/news.py "$id" </dev/null
+          done < /tmp/queue
       - name: Publish verified media and evidence only
         env:
           GH_TOKEN: ${{ github.token }}

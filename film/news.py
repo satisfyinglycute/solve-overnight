@@ -1,12 +1,29 @@
 """Make one twelve-second, silent research short from a public evidence package."""
 import json, math, re, subprocess, sys, textwrap
 from pathlib import Path
-from PIL import ImageDraw
+from functools import lru_cache
+from PIL import Image, ImageDraw
 import render as r
-from render import label, dot, line, trace, grey, mint, amber, paper, blue, coral
+from render import dot, line, trace, grey, mint, amber, paper, blue, coral
+
+@lru_cache(maxsize=80)
+def lettering(text,size,colour,kind,anchor,width):
+    # Whole captions stay unchanged across hundreds of frames.
+    while size>19 and r.face(size,kind).getlength(text)>width:
+        size-=1
+    font=r.face(size,kind)
+    x0,y0,x1,y1=font.getbbox(text,anchor=anchor)
+    layer=Image.new("RGBA",(x1-x0+4,y1-y0+4))
+    ImageDraw.Draw(layer).text((2-x0,2-y0),text,font=font,fill=colour,anchor=anchor)
+    return layer,x0-2,y0-2
+
+def label(x,y,text,size,colour=paper,kind="sans",anchor="la",width=940):
+    layer,dx,dy=lettering(text,size,colour,kind,anchor,width)
+    canvas.paste(layer,(x+dx,y+dy),layer)
 
 def draw(t,story):
-    im=r.bg.copy()
+    global canvas
+    canvas=im=r.bg.copy()
     r.pen=ImageDraw.Draw(im)
     dot(112,143,41,amber);dot(126,127,38,"#0b1e3b")
     label(175,110,"Solve Overnight",56,paper,"serif")
@@ -102,8 +119,9 @@ def main():
     if story["id"]!=sid or not story["data"]:raise ValueError("Missing evidence")
     if "--preview" in sys.argv:
         draw(7.5,story).resize((324,576)).save(r.out/(sid+".png"));return
+    print("Rendering",sid,flush=True)
     path=r.out/(sid+".mp4")
-    args=["ffmpeg","-v","error","-y","-f","rawvideo","-pix_fmt","rgb24","-s","1080x1920","-r","24","-i","-","-an","-c:v","libx264","-preset","veryfast","-crf","19","-pix_fmt","yuv420p","-movflags","+faststart",str(path)]
+    args=["ffmpeg","-nostdin","-v","error","-y","-f","rawvideo","-pix_fmt","rgb24","-s","1080x1920","-r","24","-i","-","-an","-c:v","libx264","-preset","ultrafast","-crf","19","-pix_fmt","yuv420p","-movflags","+faststart",str(path)]
     with subprocess.Popen(args,stdin=subprocess.PIPE) as proc:
         for frame in range(288):proc.stdin.write(draw(frame/24,story).tobytes())
         proc.stdin.close()
