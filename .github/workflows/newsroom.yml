@@ -1,0 +1,53 @@
+name: Publish checked research shorts
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '41 * * * *'
+permissions:
+  contents: read
+concurrency:
+  group: newsroom
+  cancel-in-progress: false
+jobs:
+  newsroom:
+    if: github.repository == 'satisfyinglycute/solve-overnight' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - name: Find public stories without a film
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view newsroom >/dev/null 2>&1 || gh release create newsroom --target "$GITHUB_SHA" --latest=false --title 'Solve Overnight · Newsroom' --notes 'Twelve-second captioned films and public evidence packages. Acceptance by an external archive, a site improvement and a finite exclusion are different claims. See the evidence with each film.'
+          gh release view newsroom --json assets --jq '.assets[].name' > /tmp/existing
+          python3 - <<'PY'
+          import json,re,urllib.request,pathlib
+          req=urllib.request.Request('https://solveovernight.org/api/v1/newsroom',headers={'X-SO-No-Stats':'1'})
+          with urllib.request.urlopen(req,timeout=30) as r: stories=json.load(r)['stories']
+          existing=set(pathlib.Path('/tmp/existing').read_text().splitlines())
+          need=[s['id'] for s in stories if re.fullmatch('[a-z0-9-]{4,60}',s['id']) and not all(s['id']+ext in existing for ext in ('.mp4','.json'))]
+          pathlib.Path('/tmp/queue').write_text(''.join(x+'\n' for x in need[:10]))
+          print(len(need),'stories queued')
+          PY
+      - name: Make captioned vertical replays from numeric data
+        run: |
+          if test -s /tmp/queue; then
+            sudo apt-get update -q
+            sudo apt-get install --no-install-recommends -y ffmpeg fonts-dejavu-core python3-pil
+            while read -r id; do
+              /usr/bin/python3 film/news.py "$id" </dev/null
+            done < /tmp/queue
+          fi
+      - name: Publish verified media and evidence only
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          while read -r id; do
+            test -s "rendered/$id.mp4" && test -s "rendered/$id.json"
+            gh release upload newsroom "rendered/$id.mp4" "rendered/$id.json" --clobber </dev/null
+          done < /tmp/queue

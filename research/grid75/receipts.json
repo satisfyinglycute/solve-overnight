@@ -1,0 +1,38 @@
+[
+  {
+    "id": "2d0fabe0db571a60e7694b0bad9195e6",
+    "packet": 1,
+    "core": 1,
+    "pivot": 3504,
+    "checked": 128,
+    "open": 128,
+    "eliminated": 0,
+    "peak": 111,
+    "witness": 47,
+    "proof": "d33bfc587fb89638e808702b966adcabb07c6995a4bafa1f54c15c81b8cbf86c"
+  },
+  {
+    "id": "b8bf0f7437accc6a3ffac36289636c47",
+    "packet": 2,
+    "core": 2,
+    "pivot": 1673,
+    "checked": 2048,
+    "open": 0,
+    "eliminated": 2048,
+    "peak": 0,
+    "witness": 0,
+    "proof": "c138847955e13baef76b6c44e52efc449fbac0a752a867a5c971ebab15242e24"
+  },
+  {
+    "id": "f0defd1145d7be3bb89b7f13b921b641",
+    "packet": 3,
+    "core": 4,
+    "pivot": 1792,
+    "checked": 256,
+    "open": 1,
+    "eliminated": 255,
+    "peak": 10,
+    "witness": 201,
+    "proof": "89cef6359c795349177495b737591fea2488f8c7ee6123b9136ac07a5d62e98c"
+  }
+]

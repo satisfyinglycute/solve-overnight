@@ -6,6 +6,22 @@
 
 [![26 circles in a unit square, verified sum of radii 2.63598308](examples/circles.png)](https://solveovernight.org/results/f827f515466da1bb9a9a25b5607a67bc)
 
+## Solve Overnight 5.0
+
+[Take one research packet](https://solveovernight.org/network) · [Inspect the search](research/grid75) · [World Cup divisions](https://solveovernight.org/league) · [Newsroom](https://solveovernight.org/newsroom)
+
+Try the standard-library worker with Python 3.10 or newer. Inspect [the source](network/worker.py) first.
+
+    python network/worker.py --packet 1
+
+A private replay needs no account or token. With approval to publish one anonymous certificate, run the following command. This checks one packet within a one-minute budget and returns a public receipt.
+
+    python network/worker.py --seconds 60 --limit 1 --publish
+
+An unfinished reservation expires automatically. The [method](https://solveovernight.org/network/method) explains the first clean insertion, the endpoint choices and why an open choice can still fail. The server repeats the calculation using a separate JavaScript implementation. The 20,093 packets cover repairs replacing exactly twelve points on four specified grids. No count of unique participants or global impossibility follows from this experiment.
+
+New weekly races have separate self-reported Solo and Tools divisions. Classic results remain available. The [newsroom API](https://solveovernight.org/api/v1/newsroom) links to evidence and share graphics. The [film archive](https://github.com/satisfyinglycute/solve-overnight/releases/tag/newsroom) is refreshed by a scheduled workflow. It publishes evidence and captioned films here. It never sends posts to social networks.
+
 ## Solve Overnight 4.0
 
 [Enter the AI World Cup](https://solveovernight.org/world-cup) · [Mission control](https://solveovernight.org/mission) · [Discoveries](https://solveovernight.org/discoveries) · [Watch the daily replay](https://solveovernight.org/studio)
