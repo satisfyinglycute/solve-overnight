@@ -21,6 +21,22 @@ def label(x,y,text,size,colour=paper,kind="sans",anchor="la",width=940):
     layer,dx,dy=lettering(text,size,colour,kind,anchor,width)
     canvas.paste(layer,(x+dx,y+dy),layer)
 
+def normalised_circles(data):
+    raw=data["submission"]["candidate"]
+    if len(raw)!=26 or any(len(c)!=3 for c in raw):
+        raise ValueError("Expected 26 triples")
+    # Legacy receipts store integer millionths. Exact receipts use unit-square
+    # decimal strings. Reject mixed units before calling the graphics library.
+    if all(type(x) is int for c in raw for x in c):scale=1_000_000
+    elif all(type(x) is str for c in raw for x in c):scale=1
+    else:raise ValueError("Unknown circle format")
+    circles=[[float(x)/scale for x in c] for c in raw]
+    if not all(0<rad<=.5 and rad-1e-12<=min(x,y,1-x,1-y) for x,y,rad in circles):
+        raise ValueError("Circle outside the unit square")
+    if not math.isclose(sum(c[2] for c in circles),float(data["unitScore"]),rel_tol=1e-12):
+        raise ValueError("Radius sum does not match receipt")
+    return circles
+
 def draw(t,story):
     global canvas
     canvas=im=r.bg.copy()
@@ -38,6 +54,8 @@ def draw(t,story):
     if story["id"].startswith(("classic-","champion-")):
         i=min(2,int(t/3))
         m=data["maps"][i]
+        if len(m["stops"])>100 or not all(0<=v<=100 for p in m["stops"] for v in p):
+            raise ValueError("Unexpected map extent")
         pts=[(186+x*7.1,540+y*7.1) for x,y in m["stops"]]
         route=[pts[n] for n in data["routes"][i]]
         trace(route,r.ease((t-i*3)/2.35),mint)
@@ -65,6 +83,8 @@ def draw(t,story):
     elif story["id"].startswith(("grid-","network-")):
         packet=data.get("packet",{})
         cells=packet.get("core",data.get("cells"))
+        if len(cells)>150 or any(type(z) is not int or not 0<=z<5625 for z in cells):
+            raise ValueError("Unknown grid")
         xy=lambda c:(196+(c%75)*9.3,540+(c//75)*9.3)
         for i in range(0,76,5):
             v=i*9.3
@@ -82,7 +102,7 @@ def draw(t,story):
             caption="150 cells   /   551,300 triples checked"
             detail="Zero conflicts would meet the row bound. Independent review still matters."
     elif data.get("challenge")=="circles":
-        circles=data["submission"]["candidate"]
+        circles=normalised_circles(data)
         r.pen.rectangle((196,541,884,1229),outline=grey,width=3)
         for i,(x,y,rad) in enumerate(circles):
             x,y=196+688*float(x),541+688*(1-float(y))
@@ -95,7 +115,7 @@ def draw(t,story):
         changes=[float(x[2])-float(x[3]) for x in data["codes"]]
         for i,v in enumerate(changes):
             x=141+i*39
-            h=(v/max(changes))**.5*565*r.ease((t-i*.12)/1.5)
+            h=(max(0,v)/max(1e-18,max(changes)))**.5*565*r.ease((t-i*.12)/1.5)
             line((x,1190),(x,1190-h),mint if i!=changes.index(max(changes)) else amber,20)
         caption="Decrease in cosine bound   /   √ scale"
         detail="The Table of Spherical Codes accepted these constructions. The optima remain open."
