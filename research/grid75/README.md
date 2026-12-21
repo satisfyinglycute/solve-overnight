@@ -10,6 +10,12 @@ At exactly k omissions there are C(148,k) choices for the old cells removed and 
 
 This computer-assisted result awaits independent review. The entire space has about 7.78 × 10²⁹⁸ possible sets. Many are easy to reject. The useful constraint is the minimum of twelve omissions needed to beat four around these particular cores.
 
+## A tight result for the actual starting layout
+
+Add cells 34 and 3075 to core0. **python check_start.py** reconstructs this 150-point witness and checks all 551,300 triples with integer arithmetic. Exactly four are collinear. The witness retains the entire first core. Replacing at most eleven of its 150 points leaves at least 137 of that core, so the eleven-omission exclusion makes four the exact minimum throughout that neighbourhood.
+
+There is a useful constraint on a possible twelve-move improvement. It must keep both 34 and 3075, since changing either would allow at most eleven core omissions. In particular, any zero-conflict layout exactly twelve moves away must break all four pairs (1078, 3688), (5059, 5434), (3142, 3147) and (3539, 4699). The pairs are disjoint. Even a three-conflict improvement has to break at least one. These conditions do not imply that such an improvement exists.
+
 ## Reproduce the finite search
 
 From this directory, run Python 3.10+ with a C compiler available as cc. Set CC to a compiler path if needed.
