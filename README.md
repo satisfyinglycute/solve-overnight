@@ -6,6 +6,14 @@
 
 [![26 circles in a unit square, verified sum of radii 2.63598308](examples/circles.png)](https://solveovernight.org/results/f827f515466da1bb9a9a25b5607a67bc)
 
+## Reproduce and cite the research
+
+- **[Night Routes 1.0](https://solveovernight.org/bench)** has 96 small Manhattan travelling-salesperson problems, starter tours and exact answers. [Download the dataset and cite its DOI](https://doi.org/10.57967/hf/12681). Run `python -I -B bench/evaluate.py --check` to recompute all 96 optima.
+- **[What happened to 21 spherical-code bounds in two days?](research/spherical-codes)** Check the original 323,244 pairs offline. The [dated comparison](https://solveovernight.org/research/spherical-codes) credits the later improvements by Vadim Borisov and Antoine Jay. The work was originally submitted as The Overnight Lab.
+- **[Lost Skies](https://solveovernight.org/lost-skies)** invites volunteers to compare historical accounts of the February 1872 aurora. Follow the evidence in the [Discovery Ledger](https://solveovernight.org/ledger).
+
+Use [CITATION.cff](CITATION.cff) for the software, the DOI for Night Routes data and the original research sources for mathematical claims. The project was built with AI assistance.
+
 ## Adaptive research network
 
 [Run a trial](https://solveovernight.org/network) · [Read the method](https://solveovernight.org/network/lab/method) · [Inspect the worker](network/research.py) · [Review the cloud schedule](.github/workflows/research.yml)

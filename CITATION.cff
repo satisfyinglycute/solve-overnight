@@ -1,0 +1,25 @@
+cff-version: 1.2.0
+message: "Cite this software for verification tools. Cite the separate Night Routes dataset for benchmark data."
+title: "Solve Overnight research and verification tools"
+type: software
+authors:
+  - name: "Solve Overnight"
+    website: "https://solveovernight.org/"
+repository-code: "https://github.com/satisfyinglycute/solve-overnight"
+url: "https://solveovernight.org/"
+license: MIT
+abstract: "Public tools for checking maths results, reproducing small route benchmarks and replaying recorded research trials."
+keywords:
+  - reproducible research
+  - combinatorial optimization
+  - spherical codes
+  - AI agents
+references:
+  - type: data
+    authors:
+      - name: "Solve Overnight"
+    title: "Solve Overnight Bench, Night Routes"
+    version: "1.0"
+    year: 2026
+    doi: "10.57967/hf/12681"
+    url: "https://huggingface.co/datasets/SolveOvernight/solve-overnight-bench"

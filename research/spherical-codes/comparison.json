@@ -1,0 +1,219 @@
+{
+  "source": "https://spherical-codes.org/",
+  "tableCitation": "https://dspace.mit.edu/handle/1721.1/153543",
+  "acceptedDate": "2026-12-20",
+  "checkedAt": "2026-12-22T21:07:01+00:00",
+  "tableLastModified": "Tue, 22 Dec 2026 21:05:18 GMT",
+  "comparisons": [
+    {
+      "dimension": 8,
+      "points": 145,
+      "previous": "0.481503213980",
+      "previousCredit": "Vadim Borisov",
+      "accepted": "0.481502367672",
+      "snapshot": "0.481502172518",
+      "snapshotCredit": "Vadim Borisov",
+      "reference": "https://spherical-codes.org/code/8/145"
+    },
+    {
+      "dimension": 9,
+      "points": 176,
+      "previous": "0.460050298311",
+      "previousCredit": "Joseph Ryan Crawford",
+      "accepted": "0.460046646313",
+      "snapshot": "0.460046401072",
+      "snapshotCredit": "Vadim Borisov",
+      "reference": "https://spherical-codes.org/code/9/176"
+    },
+    {
+      "dimension": 10,
+      "points": 93,
+      "previous": "0.327916911442",
+      "previousCredit": "Joseph Ryan Crawford",
+      "accepted": "0.327167887615",
+      "snapshot": "0.327167696838",
+      "snapshotCredit": "Vadim Borisov",
+      "reference": "https://spherical-codes.org/code/10/93"
+    },
+    {
+      "dimension": 10,
+      "points": 118,
+      "previous": "0.361407203186",
+      "previousCredit": "Joseph Ryan Crawford",
+      "accepted": "0.361403442108",
+      "snapshot": "0.361403251248",
+      "snapshotCredit": "Vadim Borisov",
+      "reference": "https://spherical-codes.org/code/10/118"
+    },
+    {
+      "dimension": 10,
+      "points": 140,
+      "previous": "0.391286962071",
+      "previousCredit": "Joseph Ryan Crawford",
+      "accepted": "0.390544732473",
+      "snapshot": "0.390544714241",
+      "snapshotCredit": "Antoine Jay",
+      "reference": "https://spherical-codes.org/code/10/140"
+    },
+    {
+      "dimension": 10,
+      "points": 151,
+      "previous": "0.399996713160",
+      "previousCredit": "Joseph Ryan Crawford",
+      "accepted": "0.399778363299",
+      "snapshot": "0.399011741322",
+      "snapshotCredit": "Antoine Jay",
+      "reference": "https://spherical-codes.org/code/10/151"
+    },
+    {
+      "dimension": 11,
+      "points": 249,
+      "previous": "0.424292708019",
+      "previousCredit": "Chance Kremer",
+      "accepted": "0.424237079522",
+      "snapshot": "0.424236349882",
+      "snapshotCredit": "Vadim Borisov",
+      "reference": "https://spherical-codes.org/code/11/249"
+    },
+    {
+      "dimension": 12,
+      "points": 92,
+      "previous": "0.256210106179",
+      "previousCredit": "Antoine Jay",
+      "accepted": "0.255613856855",
+      "snapshot": "0.255613610754",
+      "snapshotCredit": "Antoine Jay",
+      "reference": "https://spherical-codes.org/code/12/92"
+    },
+    {
+      "dimension": 12,
+      "points": 202,
+      "previous": "0.354138230264",
+      "previousCredit": "Chance Kremer",
+      "accepted": "0.354134673057",
+      "snapshot": "0.351667830093",
+      "snapshotCredit": "Antoine Jay",
+      "reference": "https://spherical-codes.org/code/12/202"
+    },
+    {
+      "dimension": 12,
+      "points": 237,
+      "previous": "0.380299499895",
+      "previousCredit": "Joseph Ryan Crawford",
+      "accepted": "0.378001352743",
+      "snapshot": "0.377889442831",
+      "snapshotCredit": "Vadim Borisov",
+      "reference": "https://spherical-codes.org/code/12/237"
+    },
+    {
+      "dimension": 13,
+      "points": 93,
+      "previous": "0.243199342810",
+      "previousCredit": "Joseph Ryan Crawford",
+      "accepted": "0.243182503634",
+      "snapshot": "0.243179852393",
+      "snapshotCredit": "Antoine Jay",
+      "reference": "https://spherical-codes.org/code/13/93"
+    },
+    {
+      "dimension": 13,
+      "points": 125,
+      "previous": "0.275965107243",
+      "previousCredit": "Chance Kremer",
+      "accepted": "0.275617088550",
+      "snapshot": "0.275616802862",
+      "snapshotCredit": "Vadim Borisov",
+      "reference": "https://spherical-codes.org/code/13/125"
+    },
+    {
+      "dimension": 13,
+      "points": 194,
+      "previous": "0.327100837550",
+      "previousCredit": "Joseph Ryan Crawford",
+      "accepted": "0.326599449553",
+      "snapshot": "0.326570512317",
+      "snapshotCredit": "Vadim Borisov",
+      "reference": "https://spherical-codes.org/code/13/194"
+    },
+    {
+      "dimension": 13,
+      "points": 222,
+      "previous": "0.346782620456",
+      "previousCredit": "Joseph Ryan Crawford",
+      "accepted": "0.346669625695",
+      "snapshot": "0.346669104443",
+      "snapshotCredit": "Vadim Borisov",
+      "reference": "https://spherical-codes.org/code/13/222"
+    },
+    {
+      "dimension": 13,
+      "points": 224,
+      "previous": "0.347416814114",
+      "previousCredit": "Joseph Ryan Crawford",
+      "accepted": "0.347164655900",
+      "snapshot": "0.347163366166",
+      "snapshotCredit": "Vadim Borisov",
+      "reference": "https://spherical-codes.org/code/13/224"
+    },
+    {
+      "dimension": 13,
+      "points": 230,
+      "previous": "0.352579562612",
+      "previousCredit": "Joseph Ryan Crawford",
+      "accepted": "0.352462503741",
+      "snapshot": "0.351883494248",
+      "snapshotCredit": "Vadim Borisov",
+      "reference": "https://spherical-codes.org/code/13/230"
+    },
+    {
+      "dimension": 15,
+      "points": 158,
+      "previous": "0.251925232010",
+      "previousCredit": "Joseph Ryan Crawford",
+      "accepted": "0.251875744434",
+      "snapshot": "0.251875120338",
+      "snapshotCredit": "Vadim Borisov",
+      "reference": "https://spherical-codes.org/code/15/158"
+    },
+    {
+      "dimension": 17,
+      "points": 202,
+      "previous": "0.239851264082",
+      "previousCredit": "Chance Kremer",
+      "accepted": "0.239836816629",
+      "snapshot": "0.239836562800",
+      "snapshotCredit": "Vadim Borisov",
+      "reference": "https://spherical-codes.org/code/17/202"
+    },
+    {
+      "dimension": 17,
+      "points": 209,
+      "previous": "0.243920097999",
+      "previousCredit": "Joseph Ryan Crawford",
+      "accepted": "0.243915890462",
+      "snapshot": "0.243902750019",
+      "snapshotCredit": "Vadim Borisov",
+      "reference": "https://spherical-codes.org/code/17/209"
+    },
+    {
+      "dimension": 23,
+      "points": 136,
+      "previous": "0.135123279414",
+      "previousCredit": "Joseph Ryan Crawford",
+      "accepted": "0.135105196943",
+      "snapshot": "0.135001065129",
+      "snapshotCredit": "Vadim Borisov",
+      "reference": "https://spherical-codes.org/code/23/136"
+    },
+    {
+      "dimension": 24,
+      "points": 153,
+      "previous": "0.135850705401",
+      "previousCredit": "Joseph Ryan Crawford",
+      "accepted": "0.135813915329",
+      "snapshot": "0.135557779942",
+      "snapshotCredit": "Vadim Borisov",
+      "reference": "https://spherical-codes.org/code/24/153"
+    }
+  ]
+}
