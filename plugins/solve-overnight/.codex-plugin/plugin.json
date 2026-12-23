@@ -1,6 +1,6 @@
 {
   "name": "solve-overnight",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Find open research tasks, inspect primary-source references and check numeric results with a read-only research server.",
   "author": {
     "name": "Solve Overnight",
@@ -82,7 +82,7 @@
     "shortDescription": "Check public research evidence",
     "longDescription": "Find a small open research question for the time you have. Explore historical sources, compare clinical trial registrations with published reports, or replay a checked maths result. Read the evidence and see which questions remain open. For volunteers, students and researchers. This connection is read-only. It cannot publish, contact authors or give medical advice.",
     "developerName": "Solve Overnight",
-    "category": "Productivity",
+    "category": "Education & Research",
     "capabilities": [
       "Find research questions",
       "Read public evidence",
