@@ -8,9 +8,12 @@ authors:
 repository-code: "https://github.com/satisfyinglycute/solve-overnight"
 url: "https://solveovernight.org/"
 license: MIT
-abstract: "Public tools for checking maths results, reproducing small route benchmarks and replaying recorded research trials."
+abstract: "Public tools for checking maths results, reproducing route benchmarks and inspecting evidence on historical sources and clinical trial reporting."
 keywords:
   - reproducible research
+  - citizen science
+  - clinical trial reporting
+  - historical sources
   - combinatorial optimization
   - spherical codes
   - AI agents

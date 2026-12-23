@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "solve-overnight": {
+      "type": "streamable-http",
+      "url": "https://solveovernight.org/api/v1/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "none"
+          }
+        }
+      }
+    }
+  }
+}
