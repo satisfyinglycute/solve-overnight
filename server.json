@@ -2,8 +2,8 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "org.solveovernight/research",
   "title": "Solve Overnight",
-  "description": "Find open maths, history and clinical trial reporting tasks. Read evidence and check maths results.",
-  "version": "3.1.0",
+  "description": "Read-only research tools for clinical trial reporting, historical evidence and mathematical checks.",
+  "version": "3.1.1",
   "websiteUrl": "https://solveovernight.org/agents/mcp?utm_source=mcp_registry",
   "repository": {
     "url": "https://github.com/satisfyinglycute/solve-overnight",
